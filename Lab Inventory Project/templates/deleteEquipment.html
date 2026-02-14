@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Equipment - Smart Inventory</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #1e1e2f;
+    color: #00e0ff;
+    font-size: 28px;
+    font-weight: bold;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+/* Logout button */
+.logout-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: 0.3s ease;
+    font-size: 16px;
+}
+
+.logout-btn:hover {
+    background: #ff1a1a;
+    transform: translateY(-2px);
+}
+
+/* Form Container */
+.form-container {
+    width: 400px;
+    margin: 50px auto;
+    background: rgba(30,30,47,0.9);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+    color: #ffffff;
+}
+
+/* Form Elements */
+.form-container h2 {
+    text-align: center;
+    color: #00e0ff;
+    margin-bottom: 25px;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+.form-container label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    background: #2c2c3c;
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.form-container input:focus {
+    outline: none;
+    box-shadow: 0 0 8px #ff4d4d;
+}
+
+/* Delete Button */
+.form-container button {
+    width: 100%;
+    padding: 12px;
+    background: #ff4d4d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-container button:hover {
+    background: #ff1a1a;
+    transform: scale(1.03);
+}
+
+</style>
+</head>
+<body>
+
+<div class="header">
+    <span>Delete Equipment</span>
+    <a href="{{ url_for('dashboard') }}">
+        <button class="logout-btn">Back to Dashboard</button>
+    </a>
+</div>
+
+<div class="form-container">
+    <h2>Delete Equipment Record</h2>
+    <form action="#" method="POST">
+        <label for="equip_id">Equipment ID</label>
+        <input type="text" id="equip_id" name="equip_id" placeholder="Enter Equipment ID" required>
+
+        <label for="name">Equipment Name (Optional)</label>
+        <input type="text" id="name" name="name" placeholder="Enter Equipment Name">
+
+        <button type="submit">Delete Equipment</button>
+    </form>
+</div>
+
+</body>
+</html>

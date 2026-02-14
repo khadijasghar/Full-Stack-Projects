@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Inventory - Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    min-height: 100vh;
+}
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: #1e1e2f;
+    color: #00e0ff;
+    font-size: 28px;
+    font-weight: bold;
+    padding: 20px 40px;
+    box-sizing: border-box;
+}
+.header button {
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 12px 22px; /* taller buttons */
+    border: none;
+    transition: 0.3s ease;
+    margin-left: 10px;
+}
+.header .title { flex: 1; text-align: center; }
+/* Logout */
+.logout-btn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+
+.logout-btn:hover { background: #ff1a1a; }
+/* Center Menu - 4 Rectangles */
+/* Scan Button */
+.scan-btn {
+    background: #00e0ff; /* bright cyan to match dashboard accents */
+    color: #1e1e2f;      /* dark text for contrast */
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 12px 22px;  /* taller and wider for header alignment */
+    border: none;
+    transition: 0.3s ease;
+    margin-left: 10px;
+}
+.scan-btn:hover {
+    background: #00bcd4; /* slightly darker on hover */
+}
+
+.container {
+    width: 700px;
+    margin: 60px auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+.card {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 17px;
+    font-weight: bold;
+    border: 1px solid rgba(255,255,255,0.15);
+    transition: 0.2s ease;
+    cursor: pointer;
+}
+.card:hover {
+    background: rgba(255,255,255,0.18);
+    transform: translateY(-3px);
+    border-color: #00e0ff;
+}
+/* Green Report Button */
+.card-green {
+    width: 300px;
+    margin: 30px auto;
+    background: #1fae4f !important;
+    border-color: #0b7d32 !important;
+    height: 70px;
+}
+.card-green:hover {
+    background: #22c45a !important;
+    border-color: #0f8d3a !important;
+}
+
+
+a { text-decoration: none; color: inherit; }
+</style>
+</head>
+
+<body>
+<div class="header">
+    <div></div>
+    <span class="title">Smart Inventory Dashboard</span>
+    <a href="{{ url_for('scan_equipment') }}"><button class="scan-btn">Scan</button></a>
+    <a href="{{ url_for('logout') }}"><button class="logout-btn">Logout</button></a>
+    
+</div>
+
+<!-- 4 Main Buttons Centered -->
+<div class="container">
+    <a href="{{ url_for('add_equipment') }}"><div class="card">Add Equipment Record</div></a>
+    <a href="{{ url_for('delete_equipment') }}"><div class="card">Delete Equipment Record</div></a>
+    <a href="{{ url_for('borrow_equipment') }}"><div class="card">Add Issue / Borrower Record</div></a>
+    <a href="{{ url_for('return_record_update') }}"><div class="card">Return Record Update</div></a>
+</div>
+
+<!-- Generate Report at Bottom -->
+<a href="{{ url_for('generate_report') }}"><div class="card card-green">Generate Usage Report</div></a>
+
+</body>
+</html>

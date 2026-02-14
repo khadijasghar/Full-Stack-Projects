@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Return Record Update - Smart Inventory</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ----- FIXED HEADER ----- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 40px;
+    display: flex;
+    align-items: center;
+    background: #1e1e2f;
+    color: #00e0ff;
+    font-size: 26px;
+    font-weight: bold;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+    z-index: 10;
+}
+
+/* ----- BACK TO DASHBOARD BUTTON ----- */
+.back-btn {
+    position: fixed;
+    top: 18px;
+    right: 30px;
+    display: inline-block;
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    text-decoration: none;
+    text-align: center;
+    z-index: 11;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #ff1a1a;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.7);
+    transform: translateY(-2px);
+}
+
+/* ----- SMALL CARD, FIXED, GAP BELOW HEADER ----- */
+.form-container {
+    width: 330px;  
+    background: rgba(30,30,47,0.9);
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+    color: #ffffff;
+
+    position: fixed;
+    top: 56%;      /* gap below header */
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Text + Inputs */
+.form-container h2 {
+    text-align: center;
+    color: #00e0ff;
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+label {
+    display: block;
+    margin: 8px 0 3px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 6px;
+    border: none;
+    background: #2c2c3c;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    box-shadow: 0 0 6px #00e0ff;
+}
+
+/* Submit Button */
+button[type="submit"] {
+    width: 100%;
+    padding: 9px;
+    background: #00e0ff;
+    color: #1e1e2f;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    background: #00bcd4;
+    transform: scale(1.03);
+}
+</style>
+</head>
+<body>
+
+<div class="header">Return Record Update</div>
+
+<!-- Back to Dashboard button -->
+<a href="{{ url_for('dashboard') }}" class="back-btn">Back to Dashboard</a>
+
+<div class="form-container">
+    <h2>Update Returned Equipment</h2>
+
+    <form action="#" method="POST">
+
+        <!-- <label for="issue_id">Issue ID</label>
+        <input type="text" id="issue_id" name="issue_id" placeholder="Enter Issue ID" required> -->
+
+        <label for="eq_id">Equipment ID</label>
+        <input type="text" id="eq_id" name="eq_id" placeholder="Enter Equipment ID" required>
+
+        <label for="user_id">Borrower ID</label>
+        <input type="text" id="user_id" name="user_id" placeholder="Enter Borrower ID" required>
+
+        <label for="return_date">Return Date</label>
+        <input type="date" id="return_date" name="return_date" required>
+
+        <label for="return_condition">Return Condition</label>
+        <select id="return_condition" name="return_condition" required>
+            <option value="">-- Select Condition --</option>
+            <option value="good">Good</option>
+            <option value="bad">bad</option>
+            <option value="lost">Lost</option>
+        </select>
+
+        <label for="status">Status</label>
+        <select id="status" name="status" required>
+            <option value="">-- Select Status --</option>
+            <option value="return">Returned</option>
+            <!-- <option value="overdue">Overdue</option> -->
+        </select>
+
+        <button type="submit">Update Record</button>
+
+    </form>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borrow Equipment Record - Smart Inventory</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(120deg, #062c37, #103f4c);
+    min-height: 100vh;
+}
+
+/* ----- FIXED HEADER ----- */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #111b26;
+    display: flex;
+    justify-content: space-between; /* heading left/center and button right */
+    align-items: center; /* vertical alignment */
+    padding: 20px 40px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    z-index: 10;
+    height: 60px; /* slightly taller than default */
+    font-size: 26px; 
+    font-weight: bold;
+    color: #00e5ff;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+    box-sizing: border-box;
+}
+
+/* Heading left aligned */
+.header span {
+    flex: 1;
+    text-align: left;
+}
+
+/* Back button on right */
+.back-btn {
+    background: #ff4d4d; /* red color same as previous pages */
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+.back-btn:hover {
+    background: #ff1a1a;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.7);
+    transform: translateY(-1px);
+}
+
+/* ----- Main Container ----- */
+.container {
+    width: 390px;
+    background: #111b26;
+    padding: 16px;
+    border-radius: 15px;
+    box-shadow: 0 0 35px rgba(0, 255, 255, 0.15);  
+    /* Fixed center with small gap from header */
+    position: fixed;
+    top: 55%; /* closer to header */
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+h2 {
+    text-align: left;
+    color: #00e5ff;
+    font-size: 22px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+}
+
+label {
+    font-weight: bold;
+    color: #91cbd4;
+    display: block;
+    margin-top: 14px;
+}
+
+input, select {
+    width: 95%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid #4e7380;
+    background: #0e2730;
+    color: #d4f6ff;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #00e5ff;
+    box-shadow: 0 0 6px #00e5ff;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 10px;
+    background: #00e5ff;
+    border: none;
+    margin-top: 20px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #001219;
+    transition: 0.3s;
+}
+
+button[type="submit"]:hover {
+    background: #00bcd4;
+    box-shadow: 0 0 10px #00e5ff;
+}
+
+/* Responsive fix for smaller screens */
+@media (max-width: 420px) {
+    .header {
+        padding: 15px 10px;
+        font-size: 20px;
+        height: 60px;
+    }
+
+    .back-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 90%;
+        padding: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Header with heading left and back button right -->
+<div class="header">
+    <span>Borrow Equipment Record</span>
+    <a href="{{ url_for('dashboard') }}">
+        <button class="back-btn">Back to Dashboard</button>
+    </a>
+</div>
+
+<!-- Form container -->
+<div class="container">
+    <form method="post" action="{{ url_for('borrow_equipment') }}">
+
+
+        <label>Borrower ID:</label>
+        <input type="text" name="user_id" placeholder="Enter Borrower User ID" required>
+
+        <label>Borrower Name :</label>
+        <input type="text" name="username" placeholder="Enter Borrower Name" required>
+
+        <label>Equipment ID:</label>
+        <input type="text" name="equipment_id" placeholder="Enter Equipment ID" required>
+
+        <label>Issue Date (mm/dd/yy):</label>
+        <input type="date" name="borrow_date" placeholder="mm/dd/yy" required>
+
+        <label>Due Date (mm/dd/yy):</label>
+        <input type="date" name="due_date" placeholder="mm/dd/yy" required>
+
+        <label>Status:</label>
+        <select name="status">
+            <option value="">-- Select Status --</option>
+            <option value="Borrowed">Borrowed</option>
+            <option value="Returned">Returned</option>
+            <!-- <option value="Overdue">Overdue</option> -->
+        </select>
+
+        <button type="submit">Save Borrow Record</button>
+    </form>
+</div>
+
+
+
+</body>
+</html>

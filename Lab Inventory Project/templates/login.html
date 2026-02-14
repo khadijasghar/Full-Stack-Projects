@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Inventory - Login</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    background: #1e1e2f;
+    width: 350px;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+    text-align: center;
+    color: #fff;
+}
+
+/* Title */
+.login-container h2 {
+    margin-bottom: 20px;
+    color: #00e0ff;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+}
+
+/* Input Fields */
+.login-container input {
+    width: 100%;
+    padding: 10px 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+    background: #2c2c3c;
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.login-container input::placeholder {
+    color: #aaa;
+}
+
+/* Password input with eye */
+.input-group {
+    position: relative;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.input-group input {
+    padding-right: 40px; /* space for eye icon */
+}
+
+/* Eye icon */
+.eye-icon {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 18px;
+    color: #aaa;
+    transition: 0.3s;
+}
+
+.eye-icon:hover {
+    color: #00e0ff;
+}
+
+/* Button */
+.login-container button {
+    width: 100%;
+    padding: 10px;
+    background: #00e0ff;
+    color: #1e1e2f;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.login-container button:hover {
+    background: #00bcd4;
+}
+
+/* Note at bottom */
+.note {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+<div class="login-container">
+    <h2>Admin Login</h2>
+
+    <form action="/login" method="POST">
+        <input type="email" name="email" placeholder="Enter Email" required>
+
+        <div class="input-group">
+            <input type="password" name="password" id="password" placeholder="Enter Password" required>
+            <span class="eye-icon" id="togglePassword">👁️</span>
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="note">Smart Inventory Management System</p>
+</div>
+
+<script>
+const togglePassword = document.querySelector('#togglePassword');
+const password = document.querySelector('#password');
+
+togglePassword.addEventListener('click', function () {
+    // Toggle password visibility
+    const type = password.getAttribute('type') === 'password' ? 'text' : 'password';
+    password.setAttribute('type', type);
+
+    // Toggle emoji
+    this.textContent = type === 'password' ? '👁️' : '🙈';
+});
+</script>
+</body>
+</html>

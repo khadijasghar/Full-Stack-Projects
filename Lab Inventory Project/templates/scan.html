@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scan Equipment - Smart Inventory</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Scan Container */
+.scan-container {
+    background: #1e1e2f;
+    width: 480px;
+    padding: 50px 35px 70px 35px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.7);
+    position: relative;
+    text-align: center;
+    border: 2px solid #00e0ff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.scan-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 60px rgba(0,0,0,0.9);
+}
+
+/* Cross button */
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: red;
+    color: white;
+    border: none;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    line-height: 20px;
+    transition: 0.3s ease;
+}
+.close-btn:hover {
+    background: #ff1a1a;
+}
+
+/* Heading with glow */
+.scan-container h2 {
+    color: #00e0ff;
+    margin-bottom: 30px;
+    text-shadow: 0 0 10px #00e0ff, 0 0 20px #00e0ff;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* Input */
+.scan-container input[type="text"] {
+    width: 80%;
+    padding: 16px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    margin-bottom: 25px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    transition: 0.3s ease;
+}
+.scan-container input[type="text"]:focus {
+    outline: none;
+    box-shadow: 0 0 15px #00e0ff;
+}
+
+/* Check Button */
+.scan-container button.check-btn {
+    padding: 14px 30px;
+    font-size: 16px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(45deg,#00e0ff,#00bcd4);
+    color: #1e1e2f;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+}
+.scan-container button.check-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* Floating Alert */
+.floating-alert {
+    position: absolute;
+    top: -50px; /* float above container */
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 16px 32px;
+    border-radius: 16px;
+    font-weight: bold;
+    color: #fff;
+    font-size: 17px;
+    display: none;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+    animation: slideDown 0.5s ease forwards;
+    z-index: 10;
+    text-shadow: 0 0 5px #000;
+}
+
+/* Alert colors with gradient */
+.alert-success { background: linear-gradient(45deg,#1fae4f,#22c45a);}
+.alert-danger { background: linear-gradient(45deg,#ff4d4d,#ff1a1a);}
+
+/* Animation */
+@keyframes slideDown {
+    0% { transform: translateX(-50%) translateY(-20px); opacity: 0;}
+    100% { transform: translateX(-50%) translateY(0); opacity: 1;}
+}
+
+/* Optional: Glowing effect for alert */
+.floating-alert::after {
+    content: '';
+    position: absolute;
+    top: -10px; left: -10px; right: -10px; bottom: -10px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.2);
+    z-index: -1;
+}
+</style>
+</head>
+<body>
+
+<div class="scan-container">
+    <button class="close-btn" onclick="goBack()">×</button>
+    <h2>Scan Equipment</h2>
+    <input type="text" id="equipment_id" placeholder="Enter Equipment ID" required>
+    <br>
+    <button class="check-btn" onclick="checkEquipment()">Check</button>
+
+    <!-- Floating Alert -->
+    <div id="scanAlert" class="floating-alert"></div>
+</div>
+
+<script>
+// Redirect to dashboard on cross button click
+function goBack() {
+    window.location.href = "{{ url_for('dashboard') }}";
+}
+
+// Check Equipment ID status
+function checkEquipment() {
+    let id = document.getElementById("equipment_id").value.trim();
+    if(!id) return;
+
+    fetch(`/scan_equipment?id=${id}`)
+    .then(response => response.json())
+    .then(data => {
+        let alertBox = document.getElementById("scanAlert");
+        if(data.status === "theft") {
+            alertBox.textContent = "⚠ Theft Alert!";
+            alertBox.className = "floating-alert alert-danger";
+        } else if(data.status === "safe") {
+            alertBox.textContent = "✔ Safe Departure!";
+            alertBox.className = "floating-alert alert-success";
+        } else {
+            alertBox.textContent = data.message || "❌ Error checking equipment.";
+            alertBox.className = "floating-alert alert-danger";
+        }
+        alertBox.style.display = "block";
+
+        // Auto-hide after 3 seconds
+        setTimeout(() => { alertBox.style.display = "none"; }, 3000);
+    })
+    .catch(err => {
+        console.error(err);
+        let alertBox = document.getElementById("scanAlert");
+        alertBox.textContent = "❌ Error connecting to server.";
+        alertBox.className = "floating-alert alert-danger";
+        alertBox.style.display = "block";
+        setTimeout(() => { alertBox.style.display = "none"; }, 3000);
+    });
+}
+
+// Press Enter key to trigger check
+document.getElementById("equipment_id").addEventListener("keypress", function(e){
+    if(e.key === "Enter") {
+        e.preventDefault();
+        checkEquipment();
+    }
+});
+</script>
+
+</body>
+</html>
